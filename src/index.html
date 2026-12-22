@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine to Nine</title>
+<meta name="claude:search" content="A scroll-driven landing page for a concept perfume, Nine to Nine. Photoreal ray-traced frames lift the glass off the bottle, leave the liquid standing and slice it into three scent layers with the ingredients inside, as the light moves from morning to night. Every ingredient is labelled and explained. Includes a spray to try, a wear-time slider and WhatsApp ordering.">
+<meta name="description" content="Nine to Nine is a perfume built to last twelve hours, from nine in the morning to nine at night.">
+<style>
+/*FONTS*/
+:root{--deep:#4d090d;--red:#8f1115;--pale:#fff1ea;--rose:#eccfc6;--clay:#cf9384;--gut:clamp(20px,4.4vw,80px);--wall:#8a4a40}
+*{box-sizing:border-box;margin:0}
+html{background:var(--wall)}
+body{font:500 18px/1.5 "Hanken Grotesk Variable",system-ui,sans-serif;color:var(--pale);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.k{font-family:"Kalnia Variable",Georgia,serif;font-weight:300;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(38px,4.5vw,84px)}
+p{font-size:clamp(17px,1.35vw,23px);line-height:1.45;max-width:24em;text-wrap:pretty}
+button,a,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:99px}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut);pointer-events:none;color:var(--navc,var(--pale));transition:color .3s,opacity .3s}
+nav .logo{font-size:38px;font-weight:400}.logo small{font-size:.38em;margin:0 .1em;vertical-align:.34em}#clock{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;border:0;background:var(--deep);color:var(--pale);font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+#night{height:1350vh;background:var(--wall)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#film{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{position:absolute;left:var(--gut);top:50%;width:min(30vw,500px);opacity:0;visibility:hidden;color:var(--ink,#2a0407);transform:translateY(-50%)}
+.cap h2{margin-bottom:.38em}.cap h2 span{display:inline-block}.cap p{max-width:min(23em,28vw)}
+.cap.first{top:auto;bottom:clamp(36px,10vh,110px);width:min(23vw,360px);transform:none}.cap.first p{font-size:clamp(19px,1.6vw,27px);line-height:1.35}
+.cap.last{top:auto;bottom:clamp(20px,6.5vh,64px);transform:none}.cap.last h2{font-size:clamp(36px,3.9vw,72px)}
+.cap.ing{transform:none}
+.ing b{display:block;margin-top:1em;font-weight:700;font-size:clamp(15px,1.1vw,18px);line-height:1.35}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink,#2a0407);overflow:visible}#lead path,#lead circle{fill:none;stroke:currentColor;stroke-width:1.75}
+#spray{background:var(--rose);color:var(--deep);height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(hover:hover){#spray{cursor:none}#spray button{cursor:pointer}}
+#tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;pointer-events:none;will-change:transform}
+#tag i{display:block;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:2.5px solid var(--red);flex:none;transition:transform .25s,background .25s}
+#tag b{background:var(--red);color:var(--pale);border-radius:99px;padding:10px 20px;font-weight:600;font-size:17px;white-space:nowrap;margin-top:-31px}
+#tag:not(.used) i{animation:pulse 1.5s infinite}#tag.on i{transform:scale(.62);background:var(--red)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #8f111570}100%{box-shadow:0 0 0 30px #8f111500}}
+#mist{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.spraytext{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(28px,7vh,70px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;pointer-events:none}.spraytext button{pointer-events:auto}
+.spraytext h2{margin-bottom:.35em}
+#last{background:var(--deep);color:var(--rose);padding:max(76px,10.5vh) var(--gut) 7vh;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+#last h2{max-width:13em}
+.notes{margin:3vh 0;display:grid;gap:.02em}
+.notes span{font-family:"Kalnia Variable",Georgia,serif;font-size:min(12.6vw,17.5vh);line-height:.98;letter-spacing:-.03em;font-weight:var(--w,400);opacity:var(--o,1);white-space:nowrap}
+.dial{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rose)}input[type=range]::-moz-range-track{height:2px;background:var(--rose)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:32px;margin-top:-15px;border-radius:99px;background:var(--rose);border:0}input[type=range]::-moz-range-thumb{width:44px;height:32px;border-radius:99px;background:var(--rose);border:0}
+#smell{margin-top:22px;min-height:3em;font-size:clamp(20px,1.9vw,32px);line-height:1.3;max-width:25em}
+#inside{background:#f5e3dc;color:var(--deep);padding:15vh var(--gut) 14vh}
+#inside>p{margin:18px 0 7vh}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:clamp(16px,3vw,50px);align-items:center;padding:17px 0;border-top:1.5px solid #4d090d38}
+.row h3{font-family:"Kalnia Variable",Georgia,serif;font-weight:400;font-size:clamp(23px,2.3vw,38px);line-height:1.05}
+.bar{position:relative;height:46px}.bar i{position:absolute;top:0;bottom:0;border-radius:99px}.bar span{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;font-size:16px;white-space:nowrap}
+.hours{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:clamp(16px,3vw,50px);font-weight:600;font-size:16px;padding-top:14px;border-top:1.5px solid #4d090d38}.hours div{display:flex;justify-content:space-between}
+#wear{background:var(--red);color:var(--pale);padding:15vh var(--gut) 14vh}
+#wear ol{list-style:none;padding:0;margin:7vh 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,70px)}
+#wear h3{font-family:"Kalnia Variable",Georgia,serif;font-weight:300;font-size:clamp(30px,3.2vw,56px);line-height:1.04;margin-bottom:.5em;text-wrap:balance}
+#shop{background:var(--clay);color:var(--deep);padding:16vh var(--gut) 10vh;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,7vw,130px);align-items:start}
+#shop h2{margin-bottom:.4em}
+fieldset{border:0;padding:0;border-top:1.5px solid var(--deep);min-width:0}legend{position:absolute;clip-path:inset(50%)}
+.size{display:grid;grid-template-columns:30px 7.2em 1fr auto;gap:14px;align-items:center;padding:22px 0;border-bottom:1.5px solid var(--deep);cursor:pointer}
+.size input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--deep);margin:0;cursor:pointer}.size input:checked{border-width:8px}
+.size b{font-family:"Kalnia Variable",Georgia,serif;font-weight:400;font-size:30px;white-space:nowrap}.size strong{font-size:21px;font-variant-numeric:tabular-nums}
+.buy{margin-top:30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}.buy small{font-size:15px;line-height:1.4;max-width:22em}
+@media(max-aspect-ratio:4/5){
+ .cap{width:39vw;top:44%}.cap.ing{width:41vw}.cap h2{font-weight:400}.cap h2{font-size:clamp(25px,7.2vw,58px);margin-bottom:.45em}.cap p{font-size:clamp(15px,3.9vw,24px);line-height:1.42;max-width:none}.ing b{font-size:clamp(13.5px,3.4vw,19px)}
+ .cap.first{top:calc(74px);bottom:auto;width:auto;right:var(--gut)}.cap.first p{font-size:clamp(20px,5.4vw,36px)}
+ .cap.last{top:78px;bottom:auto;width:auto;right:var(--gut)}.cap.last h2{font-size:clamp(34px,9.4vw,72px);margin-bottom:.2em}
+}
+@media(max-width:800px){
+ .spraytext{flex-direction:column;align-items:flex-start}#shop{grid-template-columns:1fr}#wear ol{grid-template-columns:1fr;gap:38px}
+ .row{grid-template-columns:1fr;gap:10px}.hours{grid-template-columns:1fr}.hours>span{display:none}
+}
+@media(max-width:560px){.size{grid-template-columns:28px 1fr auto}.size span{display:none}.notes span{font-size:17.6vw}}
+</style>
+</head>
+<body>
+<nav><span class="k logo" role="img" aria-label="Nine to Nine"><span aria-hidden="true">9<small>to</small>9</span></span><span id="clock">9:00 am</span></nav>
+<main>
+<section id="night"><div class="pin"><canvas id="film" role="img" aria-label="A perfume bottle on a pink plaster stage. As you scroll, the cap and glass lift away, the liquid stands on its own and splits into three layers holding peel, petals and wood."></canvas>
+  <svg id="lead" aria-hidden="true"><path/><circle r="13"/></svg>
+  <h1>Nine to Nine</h1>
+  <div class="cap first" data-f="-9,6"><p>Put it on at nine. Come home at nine. It is still there.</p></div>
+  <div class="cap" data-f="25.5,35.6"><h2><span>Take the glass away.</span></h2><p>The bottle is only a bottle. What you came for can stand on its own.</p></div>
+  <div class="cap" data-f="36,47"><h2><span>Now cut it in three.</span></h2><p>A perfume is built in layers, and they leave your skin one at a time.</p></div>
+  <div class="cap" data-f="49.5,53.8"><h2><span>First, the entrance.</span></h2><p>What people notice when you walk in. Bright, a little rude, and gone before the first meeting.</p></div>
+  <div class="cap" data-f="69.5,73.2"><h2><span>Then, the heart.</span></h2><p>This is you from mid-morning to late afternoon. The part people ask about.</p></div>
+  <div class="cap" data-f="89.5,93"><h2><span>Last, what stays.</span></h2><p>The heavy things. They arrive slowly and they do not leave early.</p></div>
+  <div class="cap ing" data-f="54,59.6" data-spot="bergamot"><h2><span>Bergamot</span></h2><p>A small, bitter orange from the south of Italy. The oil is pressed out of the peel, so it smells like the second you tear one open.</p><b>Strongest in the first 20 minutes</b></div>
+  <div class="cap ing" data-f="59.8,65.5" data-spot="pepper"><h2><span>Pink pepper</span></h2><p>Not a pepper at all. It is a berry from the cashew family, and it gives the opening its fizz.</p><b>Fades within the hour</b></div>
+  <div class="cap ing" data-f="73.4,78.8" data-spot="rose"><h2><span>Rose</span></h2><p>It takes tonnes of petals to make one kilo of rose oil. This is the part that makes people lean in.</p><b>Carries you through to the afternoon</b></div>
+  <div class="cap ing" data-f="79,85.5" data-spot="clove"><h2><span>Clove</span></h2><p>The dried bud of a flower. Warm, and slightly numbing. It keeps the rose from being too polite.</p><b>Late morning to early evening</b></div>
+  <div class="cap ing" data-f="93.2,97" data-spot="oud"><h2><span>Oud</span></h2><p>It only happens when the tree is sick. Mould gets into the wood, the tree fights back with a dark resin, and that resin is oud.</p><b>From midday until you wash the shirt</b></div>
+  <div class="cap ing" data-f="97.1,101" data-spot="amber"><h2><span>Amber</span></h2><p>Not the stone. A warm, sticky mix of tree resins that holds everything else to your skin.</p><b>From midday to night</b></div>
+  <div class="cap ing" data-f="101.1,105.6" data-spot="vanilla"><h2><span>Vanilla</span></h2><p>The pod of an orchid, cured for months until it turns black. It makes the wood feel like company.</p><b>Quiet all day, clear by evening</b></div>
+  <div class="cap last" data-f="120,300"><h2><span>Good evening.</span></h2><p>Twelve hours later, and it is still in the room.</p></div>
+</div></section>
+<section id="spray"><canvas id="mist" aria-hidden="true"></canvas><div id="tag" aria-hidden="true"><i></i><b>Press and hold to spray</b></div>
+  <div class="spraytext"><div><h2>Go on, try some.</h2><p>Press and hold anywhere on this page. There is something written in the mist.</p></div><button class="pill" id="puff" type="button">Hold to spray</button></div></section>
+<section id="last"><h2>How long does it last?</h2>
+  <div class="notes" aria-hidden="true"><span id="n0">Bergamot</span><span id="n1">Rose</span><span id="n2">Oud</span></div>
+  <div class="dial"><span>9 am</span><input id="hrs" type="range" min="0" max="12" step="0.25" value="0" aria-label="Hours since you sprayed it"><span>9 pm</span></div>
+  <p id="smell" aria-live="polite"></p></section>
+<section id="inside"><h2>Seven things in the bottle.</h2><p>And the hours you can smell each one.</p><div id="rows"></div><div class="hours"><span></span><div><span>9 am</span><span>noon</span><span>3 pm</span><span>6 pm</span><span>9 pm</span></div></div></section>
+<section id="wear"><h2>Make it last.</h2><ol><li><h3>Two sprays, not six.</h3><p>One on the neck, one on the chest. Warm skin does the rest of the work.</p></li><li><h3>Let it dry by itself.</h3><p>Rubbing your wrists together only hurries the opening away.</p></li><li><h3>One for the shirt.</h3><p>Cloth holds oud longer than skin does. Test pale fabric first, the oil can mark it.</p></li></ol></section>
+<section id="shop"><div><h2>Take one home.</h2><p>Pick a size and send the message. A person answers, not a cart.</p></div>
+  <form><fieldset id="sizes"><legend>Size</legend></fieldset><div class="buy"><a class="pill" id="buy" target="_blank" rel="noopener" href="https://wa.me/">Order on WhatsApp</a><small>Nine to Nine is a concept perfume. Prices and wear times are samples.</small></div></form></section>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
